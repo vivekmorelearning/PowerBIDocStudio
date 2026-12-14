@@ -1,0 +1,52 @@
+<section id="how" class="dark" data-transition="fade">
+<p class="eyebrow">POWER BI ANALYSER</p>
+<h1>How it works</h1>
+<p class="lead">One Python tool: point it at Power BI files or the Power BI Service and get back a single workbook that documents and health-checks everything.</p>
+<div class="flow">
+<div class="step">
+<p class="num">1</p>
+<h3>Inputs</h3>
+<ul>
+<li>.pbix files</li>
+<li>PBIP projects</li>
+<li>Whole folders</li>
+<li>Power BI Service</li>
+</ul>
+</div>
+<x-shape kind="arrow-right" class="arrow" style="background:#E8A838"></x-shape>
+<div class="step">
+<p class="num">2</p>
+<h3>Read</h3>
+<ul>
+<li>Report layout</li>
+<li>Semantic model</li>
+<li>Power Query (M)</li>
+<li>REST API, admin scan</li>
+</ul>
+</div>
+<x-shape kind="arrow-right" class="arrow" style="background:#E8A838"></x-shape>
+<div class="step">
+<p class="num">3</p>
+<h3>Analyse</h3>
+<ul>
+<li>DAX health check</li>
+<li>Field usage</li>
+<li>Data sources, SQL</li>
+<li>Model lineage</li>
+</ul>
+</div>
+<x-shape kind="arrow-right" class="arrow" style="background:#E8A838"></x-shape>
+<div class="step">
+<p class="num">4</p>
+<h3>Output</h3>
+<ul>
+<li>Excel, ~30 sheets</li>
+<li>CSV per sheet</li>
+<li>Markdown summary</li>
+<li>Exit code for CI</li>
+</ul>
+</div>
+</div>
+<p class="cmd">python main.py "C:\Reports"  |  python main.py --service --workspace "Finance"</p>
+<aside>Three Python files: main.py runs everything; pbip_parsers.py reads .pbix, PBIP and the Service; pbip_analysis.py does the checks. Local files need pandas, openpyxl and pbixray; the Service adds msal and requests.</aside>
+</section>

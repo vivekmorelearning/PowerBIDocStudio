@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Power BI files and tool output (may contain business data)
+*.pbix
+*.pbit
+pbi_service_download_*/
+*_documentation.xlsx
+*_documentation.md
+*_documentation/
+PowerBI_documentation.*
+PowerBI_Service_documentation.*
+
+# Sign-in cache
+.pbi_analyser_token_cache.json

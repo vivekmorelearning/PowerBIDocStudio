@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI Doc Studio - overview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+html, body { margin: 0; background: #0E1830; }
+body { padding: 24px 16px; }
+.frame { max-width: 1280px; margin: 0 auto 24px; aspect-ratio: 16 / 9; overflow: hidden; position: relative;
+         box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.scaler { width: 1920px; height: 1080px; transform-origin: 0 0; position: absolute; top: 0; left: 0; }
+.scaler > section { width: 1920px; height: 1080px; box-sizing: border-box; }
+section {
+  padding: 128px;
+  background: #F7F6F2;
+  font-family: 'Inter', Arial, sans-serif;
+  color: #3D4A5C;
+  display: flex;
+  flex-direction: column;
+}
+section.dark { background: #14213D; color: #C9D3E3; }
+
+.eyebrow {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 24px; font-weight: 600; letter-spacing: 3px;
+  color: #8A5A00; margin: 0 0 16px 0;
+}
+section.dark .eyebrow { color: #E8A838; }
+
+h1, h2 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-weight: 700; color: #14213D; margin: 0;
+}
+h1 { font-size: 72px; line-height: 1.1; }
+h2 { font-size: 56px; line-height: 1.1; }
+section.dark h1 { color: #F7F6F2; }
+
+.lead { font-size: 32px; line-height: 1.35; margin: 20px 0 0 0; max-width: 1500px; }
+section.dark .lead { color: #C9D3E3; }
+
+/* ---------- slide 1: flow ---------- */
+.flow { display: flex; flex-direction: row; align-items: center; gap: 20px; margin-top: 56px; }
+.step {
+  flex: 1; background: #1E2F52; border-top: 6px solid #E8A838;
+  padding: 32px 28px; display: flex; flex-direction: column; align-self: stretch;
+}
+.step h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700;
+  color: #F7F6F2; margin: 0 0 16px 0;
+}
+.step .num { font-size: 24px; font-weight: 600; color: #E8A838; margin: 0 0 8px 0; }
+.step ul { list-style: none; margin: 0; padding: 0; }
+.step li { font-size: 24px; line-height: 1.45; color: #C9D3E3; margin: 0 0 6px 0; }
+.arrow { width: 36px; height: 30px; flex: none; }
+.cmd {
+  margin-top: auto; font-family: 'Courier New', monospace; font-size: 24px;
+  color: #F7F6F2; background: #0E1830; padding: 18px 24px; align-self: flex-start;
+}
+
+/* ---------- slide 2: feature cards ---------- */
+.grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; margin-top: 48px;
+}
+.card {
+  background: #FDFCF9; border: 1px solid #E2DED4; border-top: 6px solid #E8A838;
+  padding: 28px 30px;
+}
+.card .num { font-size: 24px; font-weight: 600; color: #8A5A00; margin: 0 0 6px 0; }
+.card h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700;
+  color: #14213D; margin: 0 0 12px 0;
+}
+.card p { font-size: 24px; line-height: 1.4; margin: 0; color: #3D4A5C; }
+
+/* ---------- slide 3: two columns ---------- */
+.cols { display: flex; flex-direction: row; gap: 56px; margin-top: 44px; }
+.col { flex: 1; display: flex; flex-direction: column; }
+.col h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700;
+  color: #14213D; margin: 0 0 18px 0; padding-bottom: 12px; border-bottom: 4px solid #E8A838;
+}
+.col.assume h3 { border-bottom-color: #5B7DB1; }
+.col ul { margin: 0; padding-left: 30px; }
+.col li { font-size: 24px; line-height: 1.4; margin: 0 0 14px 0; color: #3D4A5C; }
+.col li b { color: #14213D; }
+
+</style>
+</head>
+<body>
+<div class="frame"><div class="scaler"><section id="how" class="dark" data-transition="fade">
+<p class="eyebrow">POWER BI ANALYSER</p>
+<h1>How it works</h1>
+<p class="lead">One Python tool: point it at Power BI files or the Power BI Service and get back a single workbook that documents and health-checks everything.</p>
+<div class="flow">
+<div class="step">
+<p class="num">1</p>
+<h3>Inputs</h3>
+<ul>
+<li>.pbix files</li>
+<li>PBIP projects</li>
+<li>Whole folders</li>
+<li>Power BI Service</li>
+</ul>
+</div>
+<svg class="arrow" viewBox="0 0 36 30" aria-hidden="true"><path d="M0 10h20V2l16 13-16 13v-8H0z" fill="#E8A838"/></svg>
+<div class="step">
+<p class="num">2</p>
+<h3>Read</h3>
+<ul>
+<li>Report layout</li>
+<li>Semantic model</li>
+<li>Power Query (M)</li>
+<li>REST API, admin scan</li>
+</ul>
+</div>
+<svg class="arrow" viewBox="0 0 36 30" aria-hidden="true"><path d="M0 10h20V2l16 13-16 13v-8H0z" fill="#E8A838"/></svg>
+<div class="step">
+<p class="num">3</p>
+<h3>Analyse</h3>
+<ul>
+<li>DAX health check</li>
+<li>Field usage</li>
+<li>Data sources, SQL</li>
+<li>Model lineage</li>
+</ul>
+</div>
+<svg class="arrow" viewBox="0 0 36 30" aria-hidden="true"><path d="M0 10h20V2l16 13-16 13v-8H0z" fill="#E8A838"/></svg>
+<div class="step">
+<p class="num">4</p>
+<h3>Output</h3>
+<ul>
+<li>Excel, ~30 sheets</li>
+<li>CSV per sheet</li>
+<li>Markdown summary</li>
+<li>Exit code for CI</li>
+</ul>
+</div>
+</div>
+<p class="cmd">python main.py "C:\Reports"  |  python main.py --service --workspace "Finance"</p>
+
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="features" data-transition="fade">
+<p class="eyebrow">FEATURES</p>
+<h2>What it documents and checks</h2>
+<div class="grid">
+<div class="card">
+<p class="num">01</p>
+<h3>Full documentation</h3>
+<p>Pages, visuals, fields and filters; tables, columns, measures, relationships, RLS and calc groups.</p>
+</div>
+<div class="card">
+<p class="num">02</p>
+<h3>Visual-to-measure map</h3>
+<p>Which page uses which visual, and which DAX measure each visual uses, directly or through others.</p>
+</div>
+<div class="card">
+<p class="num">03</p>
+<h3>DAX health check</h3>
+<p>Broken references, syntax, circular logic, unused measures and risky patterns, with visuals affected.</p>
+</div>
+<div class="card">
+<p class="num">04</p>
+<h3>Data sources and SQL</h3>
+<p>Snowflake, Oracle, SQL, Excel, SharePoint and more: server, database, table and any custom SQL.</p>
+</div>
+<div class="card">
+<p class="num">05</p>
+<h3>Lineage</h3>
+<p>Semantic model to reports, dashboards and tiles, across workspaces and thin reports.</p>
+</div>
+<div class="card">
+<p class="num">06</p>
+<h3>Power BI Service</h3>
+<p>Works on Pro, no Fabric: inventory, report downloads, refresh status and an optional admin scan.</p>
+</div>
+</div>
+
+</section>
+</div></div>
+<div class="frame"><div class="scaler"><section id="limits" data-transition="fade">
+<p class="eyebrow">LIMITATIONS AND ASSUMPTIONS</p>
+<h2>Where it stops, and what it assumes</h2>
+<div class="cols">
+<div class="col">
+<h3>Limitations</h3>
+<ul>
+<li><b>Static analysis.</b> Reads DAX as text; it doesn’t run queries or compute values.</li>
+<li><b>“Unused” is relative.</b> Only reports in the scan count; Excel or other reports may still use a measure.</li>
+<li><b>Download limits.</b> Large models and browser-built reports can’t be exported from the Service.</li>
+<li><b>Admin scan gaps.</b> Needs a Power BI admin and returns no relationships.</li>
+<li><b>Old .pbix files.</b> Pre-2019 connections are encrypted; re-save in Desktop to read them.</li>
+<li><b>Tiles and paginated reports.</b> Tiles trace to a report, not a visual; paginated reports are only listed.</li>
+</ul>
+</div>
+<div class="col assume">
+<h3>Assumptions</h3>
+<ul>
+<li><b>Python 3.10+</b> with pandas, openpyxl and pbixray; msal and requests for the Service.</li>
+<li><b>Pro licence is enough.</b> No Fabric, XMLA or Premium capacity is used.</li>
+<li><b>Workspace access.</b> Member or contributor rights to export; build rights to read data sources.</li>
+<li><b>“Gateway likely” is a guess</b> based on the host name: anything off a known cloud domain counts as on-premises.</li>
+<li><b>Models matched by ID.</b> Thin reports link to their model through the dataset ID in the file.</li>
+<li><b>No stored credentials.</b> Sign-in tokens stay local, and secrets in M are masked.</li>
+</ul>
+</div>
+</div>
+
+</section>
+</div></div>
+<script>
+function fit() {
+  document.querySelectorAll('.frame').forEach(f => {
+    f.querySelector('.scaler').style.transform = 'scale(' + (f.clientWidth / 1920) + ')';
+  });
+}
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

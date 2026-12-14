@@ -1,0 +1,29 @@
+<section id="limits" data-transition="fade">
+<p class="eyebrow">LIMITATIONS AND ASSUMPTIONS</p>
+<h2>Where it stops, and what it assumes</h2>
+<div class="cols">
+<div class="col">
+<h3>Limitations</h3>
+<ul>
+<li><b>Static analysis.</b> Reads DAX as text; it doesn’t run queries or compute values.</li>
+<li><b>“Unused” is relative.</b> Only reports in the scan count; Excel or other reports may still use a measure.</li>
+<li><b>Download limits.</b> Large models and browser-built reports can’t be exported from the Service.</li>
+<li><b>Admin scan gaps.</b> Needs a Power BI admin and returns no relationships.</li>
+<li><b>Old .pbix files.</b> Pre-2019 connections are encrypted; re-save in Desktop to read them.</li>
+<li><b>Tiles and paginated reports.</b> Tiles trace to a report, not a visual; paginated reports are only listed.</li>
+</ul>
+</div>
+<div class="col assume">
+<h3>Assumptions</h3>
+<ul>
+<li><b>Python 3.10+</b> with pandas, openpyxl and pbixray; msal and requests for the Service.</li>
+<li><b>Pro licence is enough.</b> No Fabric, XMLA or Premium capacity is used.</li>
+<li><b>Workspace access.</b> Member or contributor rights to export; build rights to read data sources.</li>
+<li><b>“Gateway likely” is a guess</b> based on the host name: anything off a known cloud domain counts as on-premises.</li>
+<li><b>Models matched by ID.</b> Thin reports link to their model through the dataset ID in the file.</li>
+<li><b>No stored credentials.</b> Sign-in tokens stay local, and secrets in M are masked.</li>
+</ul>
+</div>
+</div>
+<aside>The most common surprise is the unused-measure list: scan every workspace that uses a shared model before deleting anything.</aside>
+</section>
